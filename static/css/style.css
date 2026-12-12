@@ -1,7 +1,3 @@
-/* ============================================
-   HOTEL POS PRO — Modern Professional UI
-   ============================================ */
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -54,7 +50,6 @@ body {
   50% { background-position: 100% 50%; }
 }
 
-/* Floating soft blobs background */
 body::before,
 body::after {
   content: '';
@@ -79,21 +74,33 @@ body::after {
 a { color: var(--primary-dark); text-decoration: none; transition: color .2s; }
 a:hover { color: var(--primary); }
 
-/* ============ NAVBAR ============ */
 .navbar {
   background: rgba(255,255,255,0.95);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: var(--shadow-md);
-  padding: 14px 28px;
+  padding: 12px 24px;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 10px;
   position: sticky;
   top: 0;
   z-index: 100;
   border-bottom: 1px solid rgba(255,255,255,0.5);
+}
+
+.nav-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.nav-bottom-row {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
 }
 
 .brand {
@@ -118,11 +125,12 @@ a:hover { color: var(--primary); }
 
 .nav-links a {
   color: var(--text-mid);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
-  padding: 8px 14px;
+  padding: 6px 10px;
   border-radius: var(--radius-sm);
   transition: all .2s ease;
+  white-space: nowrap;
 }
 
 .nav-links a:hover {
@@ -154,7 +162,23 @@ a:hover { color: var(--primary); }
   transform: translateY(-1px);
 }
 
-/* ============ CONTAINER ============ */
+.dev-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+.dev-brand:hover {
+  transform: translateY(-2px);
+}
+.dev-logo {
+  height: 32px;
+  width: auto;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
 .container {
   max-width: 1280px;
   margin: 28px auto;
@@ -186,7 +210,6 @@ h3 {
   margin-bottom: 10px;
 }
 
-/* ============ CARD ============ */
 .card {
   background: rgba(255,255,255,0.98);
   backdrop-filter: blur(20px);
@@ -203,7 +226,6 @@ h3 {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ============ AUTH CARD ============ */
 .auth-card {
   max-width: 420px;
   margin: 60px auto;
@@ -225,7 +247,6 @@ h3 {
   -webkit-text-fill-color: transparent;
 }
 
-/* ============ INPUTS ============ */
 label {
   display: block;
   font-size: 13px;
@@ -254,7 +275,6 @@ label {
   box-shadow: 0 0 0 4px rgba(99,102,241,0.12);
 }
 
-/* ============ BUTTONS ============ */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -314,7 +334,6 @@ label {
 }
 .link-danger:hover { text-decoration: underline; }
 
-/* ============ FLASH ============ */
 .flash {
   padding: 14px 18px;
   border-radius: var(--radius-sm);
@@ -337,7 +356,6 @@ label {
 .flash-danger { border-left-color: var(--danger); color: #991b1b; background: #fef2f2; }
 .flash-warning { border-left-color: var(--warning); color: #92400e; background: #fffbeb; }
 
-/* ============ STATS ============ */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -389,7 +407,6 @@ label {
   letter-spacing: -1px;
 }
 
-/* ============ TABLE ============ */
 .table-wrapper {
   background: white;
   border-radius: var(--radius);
@@ -440,7 +457,6 @@ label {
 .row-warn { background: #fffbeb !important; }
 .row-warn:hover { background: #fef3c7 !important; }
 
-/* ============ BADGES ============ */
 .badge {
   display: inline-block;
   padding: 5px 12px;
@@ -458,7 +474,6 @@ label {
 .badge-completed { background: #dcfce7; color: #166534; }
 .badge-cancelled { background: #fee2e2; color: #991b1b; }
 
-/* ============ PAGE HEAD ============ */
 .page-head {
   display: flex;
   justify-content: space-between;
@@ -470,12 +485,11 @@ label {
 
 .page-head h1 { margin-bottom: 0; }
 
-/* ============ POS ============ */
 .pos-layout {
   display: grid;
   grid-template-columns: 380px 1fr;
   gap: 22px;
-  height: calc(100vh - 130px);
+  height: calc(100vh - 140px);
   min-height: 500px;
 }
 
@@ -486,7 +500,7 @@ label {
   border-radius: var(--radius);
   box-shadow: var(--shadow-lg);
   height: 100%;
-  overflow-y: auto; 
+  overflow-y: auto;
 }
 
 .pos-menu h3 {
@@ -547,10 +561,10 @@ label {
   border-radius: var(--radius);
   box-shadow: var(--shadow-lg);
   border: 1px solid rgba(255,255,255,0.6);
-  height: 100%; 
+  height: 100%;
   display: flex;
-  flex-direction: column; 
-  overflow: hidden; 
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .pos-cart h3 {
@@ -563,11 +577,11 @@ label {
 }
 
 #cart-list {
-  flex-grow: 1; 
-  min-height: 0; 
-  overflow-y: auto; 
+  flex-grow: 1;
+  min-height: 150px;
+  overflow-y: auto;
   margin-bottom: 12px;
-  padding-right: 5px; 
+  padding-right: 5px;
 }
 
 .cart-row {
@@ -607,7 +621,7 @@ label {
 }
 
 .cart-total {
-  margin: 16px 0;
+  margin: 10px 0;
   font-size: 18px;
   text-align: right;
   padding: 12px;
@@ -628,7 +642,6 @@ label {
   margin-top: 18px;
 }
 
-/* ============ KITCHEN ============ */
 .kitchen-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -679,7 +692,6 @@ label {
   margin-top: 12px;
 }
 
-/* ============ FILTER ============ */
 .filter-row {
   display: flex;
   gap: 12px;
@@ -702,8 +714,7 @@ label {
   min-width: 160px;
 }
 
-/* ============ SCROLLBAR ============ */
-::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(135deg, var(--primary), var(--primary-dark));
@@ -711,10 +722,10 @@ label {
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--primary-dark); }
 
-/* ============ RESPONSIVE ============ */
 @media (max-width: 900px) {
-  .pos-layout { grid-template-columns: 1fr; }
-  .pos-cart { position: static; }
+  .pos-layout { grid-template-columns: 1fr; height: auto; }
+  .pos-cart { height: auto; position: static; }
+  #cart-list { max-height: 300px; }
   .navbar { padding: 12px 16px; }
   .nav-links { gap: 4px; }
   .nav-links a { padding: 6px 10px; font-size: 13px; }
