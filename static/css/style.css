@@ -473,8 +473,10 @@ label {
 /* ============ POS ============ */
 .pos-layout {
   display: grid;
-  grid-template-columns: 360px 1fr;
+  grid-template-columns: 380px 1fr;
   gap: 22px;
+  height: calc(100vh - 140px);
+  min-height: 550px;
 }
 
 .pos-menu {
@@ -483,6 +485,8 @@ label {
   padding: 22px;
   border-radius: var(--radius);
   box-shadow: var(--shadow-lg);
+  height: 100%;
+  overflow-y: auto; 
 }
 
 .pos-menu h3 {
@@ -542,10 +546,10 @@ label {
   padding: 22px;
   border-radius: var(--radius);
   box-shadow: var(--shadow-lg);
-  position: sticky;
-  top: 90px;
-  height: fit-content;
   border: 1px solid rgba(255,255,255,0.6);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .pos-cart h3 {
@@ -558,7 +562,7 @@ label {
 }
 
 #cart-list {
-  max-height: 320px;
+  max-height: 1;
   overflow-y: auto;
   margin-bottom: 12px;
 }
