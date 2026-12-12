@@ -5,33 +5,13 @@
 </div>
 
 <div class="pos-layout">
-  <!-- LEFT SIDE: MENU ITEMS -->
-  <div class="pos-menu">
-    {% for cat, items in categories.items() %}
-      <h3>{{ cat }}</h3>
-      <div class="menu-grid">
-        {% for i in items %}
-          <button type="button" class="menu-btn"
-                  onclick="addToCart({{ i.id }}, '{{ i.name|e }}', {{ i.price }})">
-            <span>{{ i.name }}</span>
-            <strong>{{ i.price|currency }}</strong>
-          </button>
-        {% endfor %}
-      </div>
-    {% endfor %}
-  </div>
-
-  <!-- RIGHT SIDE: CART & BILLING -->
   <div class="pos-cart">
     <h3>🛒 Cart</h3>
     
-    <div id="cart-list">
-      <!-- Cart items will be injected here by JS -->
-    </div>
+    <div id="cart-list"></div>
     
     <div class="cart-total">Total: <strong id="cart-total">₹0.00</strong></div>
     
-    <!-- QUICK ADD SHORTCUT BOX -->
     <div style="margin-top: 15px; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1;">
       <label style="margin-top: 0; color: #6366f1; font-weight: 700; font-size: 13px;">⚡ Quick Add (Type & Enter)</label>
       <input type="text" id="shortcut-input" class="input" placeholder="e.g. b, vb..." style="margin-bottom: 0; font-size: 18px; font-weight: bold; text-transform: lowercase;" autocomplete="off">
@@ -47,12 +27,24 @@
       Place Order (Ctrl+Enter) 🚀
     </button>
   </div>
+
+  <div class="pos-menu">
+    {% for cat, items in categories.items() %}
+      <h3>{{ cat }}</h3>
+      <div class="menu-grid">
+        {% for i in items %}
+          <button type="button" class="menu-btn"
+                  onclick="addToCart({{ i.id }}, '{{ i.name|e }}', {{ i.price }})">
+            <span>{{ i.name }}</span>
+            <strong>{{ i.price|currency }}</strong>
+          </button>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
 </div>
 
 <script>
-// ==========================================
-// 1. CART LOGIC
-// ==========================================
 const cart = {};
 
 function addToCart(id, name, price) {
@@ -87,7 +79,6 @@ function renderCart() {
   document.getElementById('cart-total').textContent = '₹' + total.toFixed(2);
 }
 
-// Cart Button Click Logic (Plus/Minus)
 document.getElementById('cart-list').addEventListener('click', e => {
   const btn = e.target.closest('button');
   if (!btn) return;
@@ -97,10 +88,6 @@ document.getElementById('cart-list').addEventListener('click', e => {
   renderCart();
 });
 
-// ==========================================
-// 2. SHORTCUT SYSTEM
-// ==========================================
-// Backend-la irundhu menu items-oda shortcuts-ai JS-ku anuppuvom
 const shortcuts = {
     {% for cat, items in categories.items() %}
         {% for i in items %}
@@ -111,7 +98,6 @@ const shortcuts = {
     {% endfor %}
 };
 
-// Quick Add Input Box Logic
 const shortcutInput = document.getElementById('shortcut-input');
 shortcutInput.addEventListener('keydown', function(e) {
     if (e.key === 'Enter') {
@@ -119,26 +105,19 @@ shortcutInput.addEventListener('keydown', function(e) {
         const code = this.value.trim().toLowerCase();
         
         if (shortcuts[code]) {
-            // Item irundha cart-la add pannum
             const item = shortcuts[code];
             addToCart(item.id, item.name, item.price);
-            this.value = ''; // Input box-a clear pannum
-            
-            // Visual feedback (optional)
-            this.style.borderColor = '#10b981'; // Green
+            this.value = '';
+            this.style.borderColor = '#10b981';
             setTimeout(() => this.style.borderColor = '#cbd5e1', 500);
         } else {
-            // Code thappu-na alert (Red border)
-            this.style.borderColor = '#ef4444'; // Red
+            this.style.borderColor = '#ef4444';
             setTimeout(() => this.style.borderColor = '#cbd5e1', 500);
             this.value = '';
         }
     }
 });
 
-// ==========================================
-// 3. PLACE ORDER (API CALL)
-// ==========================================
 async function submitOrder() {
   const items = Object.values(cart).filter(i => i.qty > 0);
   if (!items.length) {
@@ -146,7 +125,6 @@ async function submitOrder() {
       return;
   }
   
-  // Button disable pannuvom (double click thadukka)
   const btn = document.getElementById('place-order');
   btn.disabled = true;
   btn.textContent = 'Processing...';
@@ -182,10 +160,8 @@ async function submitOrder() {
   }
 }
 
-// Button Click Event
 document.getElementById('place-order').addEventListener('click', submitOrder);
 
-// Ctrl + Enter Keyboard Shortcut to Place Order
 document.addEventListener('keydown', function(e) {
     if (e.ctrlKey && e.key === 'Enter') {
         e.preventDefault();
