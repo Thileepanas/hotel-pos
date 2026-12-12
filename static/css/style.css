@@ -489,7 +489,7 @@ label {
   display: grid;
   grid-template-columns: 380px 1fr;
   gap: 22px;
-  height: calc(100vh - 140px);
+  height: calc(100vh - 210px);
   min-height: 500px;
 }
 
@@ -566,6 +566,9 @@ label {
   flex-direction: column;
   overflow: hidden;
 }
+.pos-cart > *:not(#cart-list) {
+  flex-shrink: 0;
+}
 
 .pos-cart h3 {
   color: var(--text-dark);
@@ -578,7 +581,7 @@ label {
 
 #cart-list {
   flex-grow: 1;
-  min-height: 150px;
+  min-height: 80px;
   overflow-y: auto;
   margin-bottom: 12px;
   padding-right: 5px;
