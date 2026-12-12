@@ -8,6 +8,7 @@
     <label>Category</label>{{ form.category(class='input') }}
     <label>Price</label>{{ form.price(class='input') }}
     <label>Description</label>{{ form.description(class='input', rows=3) }}
+    <label>Shortcut Code (exp: b, vb)</label>{{ form.shortcut(class='input', placeholder='e.g. b') }}
     <label>{{ form.is_available() }} Available</label>
     <button type="submit" class="btn btn-primary">Save</button>
   </form>

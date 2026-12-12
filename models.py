@@ -65,6 +65,7 @@ class MenuItem(db.Model):
     price = db.Column(db.Float, nullable=False, default=0.0)
     description = db.Column(db.Text)
     is_available = db.Column(db.Boolean, default=True)
+    shortcut = db.Column(db.String(10), unique=True, nullable=True)
     created_at = db.Column(db.DateTime, default=datetime.now)
 
     recipes = db.relationship('Recipe', backref='menu_item', cascade='all, delete-orphan')

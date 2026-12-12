@@ -1,7 +1,11 @@
 {% extends 'base.html' %}
 {% block content %}
-<h1>New Order</h1>
+<div class="page-head">
+  <h1>➕ New Order</h1>
+</div>
+
 <div class="pos-layout">
+  <!-- LEFT SIDE: MENU ITEMS -->
   <div class="pos-menu">
     {% for cat, items in categories.items() %}
       <h3>{{ cat }}</h3>
@@ -17,45 +21,73 @@
     {% endfor %}
   </div>
 
+  <!-- RIGHT SIDE: CART & BILLING -->
   <div class="pos-cart">
-    <h3>Cart</h3>
-    <div id="cart-list"></div>
+    <h3>🛒 Cart</h3>
+    
+    <div id="cart-list">
+      <!-- Cart items will be injected here by JS -->
+    </div>
+    
     <div class="cart-total">Total: <strong id="cart-total">₹0.00</strong></div>
-    <label>Table No.</label>
+    
+    <!-- QUICK ADD SHORTCUT BOX -->
+    <div style="margin-top: 15px; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1;">
+      <label style="margin-top: 0; color: #6366f1; font-weight: 700; font-size: 13px;">⚡ Quick Add (Type & Enter)</label>
+      <input type="text" id="shortcut-input" class="input" placeholder="e.g. b, vb..." style="margin-bottom: 0; font-size: 18px; font-weight: bold; text-transform: lowercase;" autocomplete="off">
+    </div>
+
+    <label style="margin-top: 15px;">Table No.</label>
     <input id="table-number" class="input" placeholder="e.g. T1">
+
     <label>Notes</label>
     <input id="notes" class="input" placeholder="Optional">
-    <button class="btn btn-primary full" id="place-order">Place Order</button>
+
+    <button class="btn btn-primary full" id="place-order">
+      Place Order (Ctrl+Enter) 🚀
+    </button>
   </div>
 </div>
 
 <script>
+// ==========================================
+// 1. CART LOGIC
+// ==========================================
 const cart = {};
+
 function addToCart(id, name, price) {
   if (!cart[id]) cart[id] = { id, name, price, qty: 0 };
   cart[id].qty += 1;
   renderCart();
 }
+
 function renderCart() {
   const list = document.getElementById('cart-list');
   let total = 0;
   list.innerHTML = '';
+  
   Object.values(cart).forEach(it => {
     if (it.qty <= 0) return;
     total += it.price * it.qty;
+    
     const row = document.createElement('div');
     row.className = 'cart-row';
-    row.innerHTML = `<span>${it.name}</span>
+    row.innerHTML = `
+      <span>${it.name}</span>
       <div class="qty-controls">
-        <button data-id="${it.id}" data-op="minus">−</button>
+        <button type="button" data-id="${it.id}" data-op="minus">−</button>
         <span>${it.qty}</span>
-        <button data-id="${it.id}" data-op="plus">+</button>
+        <button type="button" data-id="${it.id}" data-op="plus">+</button>
       </div>
-      <span>₹${(it.price*it.qty).toFixed(2)}</span>`;
+      <span>₹${(it.price*it.qty).toFixed(2)}</span>
+    `;
     list.appendChild(row);
   });
+  
   document.getElementById('cart-total').textContent = '₹' + total.toFixed(2);
 }
+
+// Cart Button Click Logic (Plus/Minus)
 document.getElementById('cart-list').addEventListener('click', e => {
   const btn = e.target.closest('button');
   if (!btn) return;
@@ -64,25 +96,101 @@ document.getElementById('cart-list').addEventListener('click', e => {
   else cart[id].qty -= 1;
   renderCart();
 });
-document.getElementById('place-order').addEventListener('click', async () => {
+
+// ==========================================
+// 2. SHORTCUT SYSTEM
+// ==========================================
+// Backend-la irundhu menu items-oda shortcuts-ai JS-ku anuppuvom
+const shortcuts = {
+    {% for cat, items in categories.items() %}
+        {% for i in items %}
+            {% if i.shortcut %}
+                "{{ i.shortcut|lower }}": { id: {{ i.id }}, name: "{{ i.name|e }}", price: {{ i.price }} },
+            {% endif %}
+        {% endfor %}
+    {% endfor %}
+};
+
+// Quick Add Input Box Logic
+const shortcutInput = document.getElementById('shortcut-input');
+shortcutInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        const code = this.value.trim().toLowerCase();
+        
+        if (shortcuts[code]) {
+            // Item irundha cart-la add pannum
+            const item = shortcuts[code];
+            addToCart(item.id, item.name, item.price);
+            this.value = ''; // Input box-a clear pannum
+            
+            // Visual feedback (optional)
+            this.style.borderColor = '#10b981'; // Green
+            setTimeout(() => this.style.borderColor = '#cbd5e1', 500);
+        } else {
+            // Code thappu-na alert (Red border)
+            this.style.borderColor = '#ef4444'; // Red
+            setTimeout(() => this.style.borderColor = '#cbd5e1', 500);
+            this.value = '';
+        }
+    }
+});
+
+// ==========================================
+// 3. PLACE ORDER (API CALL)
+// ==========================================
+async function submitOrder() {
   const items = Object.values(cart).filter(i => i.qty > 0);
-  if (!items.length) return alert('Cart is empty');
+  if (!items.length) {
+      alert('Cart is empty! Please add items.');
+      return;
+  }
+  
+  // Button disable pannuvom (double click thadukka)
+  const btn = document.getElementById('place-order');
+  btn.disabled = true;
+  btn.textContent = 'Processing...';
+
   const payload = {
     table_number: document.getElementById('table-number').value,
     notes: document.getElementById('notes').value,
     items: items.map(i => ({ id: i.id, qty: i.qty })),
   };
-  const res = await fetch('/orders/new', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'X-CSRFToken': document.querySelector('meta[name="csrf-token"]').content,
-    },
-    body: JSON.stringify(payload),
-  });
-  const data = await res.json();
-  if (data.ok) window.location.href = data.redirect;
-  else alert('Error: ' + data.error);
+
+  try {
+      const res = await fetch('/orders/new', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': document.querySelector('meta[name="csrf-token"]').content,
+        },
+        body: JSON.stringify(payload),
+      });
+      
+      const data = await res.json();
+      if (data.ok) {
+        window.location.href = data.redirect;
+      } else {
+        alert('Error: ' + data.error);
+        btn.disabled = false;
+        btn.textContent = 'Place Order (Ctrl+Enter) 🚀';
+      }
+  } catch(err) {
+      alert('Network error! Please try again.');
+      btn.disabled = false;
+      btn.textContent = 'Place Order (Ctrl+Enter) 🚀';
+  }
+}
+
+// Button Click Event
+document.getElementById('place-order').addEventListener('click', submitOrder);
+
+// Ctrl + Enter Keyboard Shortcut to Place Order
+document.addEventListener('keydown', function(e) {
+    if (e.ctrlKey && e.key === 'Enter') {
+        e.preventDefault();
+        submitOrder();
+    }
 });
 </script>
 {% endblock %}

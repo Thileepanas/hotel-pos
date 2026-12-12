@@ -45,5 +45,13 @@
   <div class="center">Thank you! Visit again 🙏</div>
 </div>
 <button class="btn-print" onclick="window.print()">🖨️ Print Again</button>
+<script>
+    document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.key === 'p') {
+            e.preventDefault();
+            window.print();
+        }
+    });
+</script>
 </body>
 </html>

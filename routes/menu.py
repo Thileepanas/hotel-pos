@@ -20,6 +20,8 @@ class MenuForm(FlaskForm):
     description = TextAreaField('Description')
     is_available = BooleanField('Available', default=True)
     submit = SubmitField('Save')
+    shortcut = StringField('Shortcut Code', validators=[Length(max=10)])
+    submit = SubmitField('Save')
 
 
 @menu_bp.route('/')
@@ -40,6 +42,7 @@ def new_item():
             price=form.price.data,
             description=form.description.data,
             is_available=form.is_available.data,
+            shortcut=form.shortcut.data.lower().strip() if form.shortcut.data else None,
         ))
         db.session.commit()
         flash('Menu item created.', 'success')
@@ -58,6 +61,7 @@ def edit_item(item_id):
         item.price = form.price.data
         item.description = form.description.data
         item.is_available = form.is_available.data
+        item.shortcut = form.shortcut.data.lower().strip() if form.shortcut.data else None
         db.session.commit()
         flash('Menu updated.', 'success')
         return redirect(url_for('menu.list_items'))
