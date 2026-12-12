@@ -8,24 +8,33 @@
   <div class="pos-cart">
     <h3>🛒 Cart</h3>
     
-    <div id="cart-list"></div>
+    <div id="cart-list">
+      <!-- Cart items here -->
+    </div>
     
     <div class="cart-total">Total: <strong id="cart-total">₹0.00</strong></div>
     
-    <div style="margin-top: 15px; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1;">
-      <label style="margin-top: 0; color: #6366f1; font-weight: 700; font-size: 13px;">⚡ Quick Add (Type & Enter)</label>
-      <input type="text" id="shortcut-input" class="input" placeholder="e.g. b, vb..." style="margin-bottom: 0; font-size: 18px; font-weight: bold; text-transform: lowercase;" autocomplete="off">
+    <div class="pos-checkout">
+      <div class="quick-add-box">
+        <label>⚡ Quick Add (Type & Enter)</label>
+        <input type="text" id="shortcut-input" class="input" placeholder="e.g. b, vb..." autocomplete="off">
+      </div>
+
+      <div class="row-inputs">
+        <div>
+          <label>Table No.</label>
+          <input id="table-number" class="input" placeholder="e.g. T1">
+        </div>
+        <div>
+          <label>Notes</label>
+          <input id="notes" class="input" placeholder="Optional">
+        </div>
+      </div>
+
+      <button class="btn btn-primary full" id="place-order">
+        Place Order (Ctrl+Enter) 🚀
+      </button>
     </div>
-
-    <label style="margin-top: 15px;">Table No.</label>
-    <input id="table-number" class="input" placeholder="e.g. T1">
-
-    <label>Notes</label>
-    <input id="notes" class="input" placeholder="Optional">
-
-    <button class="btn btn-primary full" id="place-order">
-      Place Order (Ctrl+Enter) 🚀
-    </button>
   </div>
 
   <div class="pos-menu">
@@ -109,10 +118,10 @@ shortcutInput.addEventListener('keydown', function(e) {
             addToCart(item.id, item.name, item.price);
             this.value = '';
             this.style.borderColor = '#10b981';
-            setTimeout(() => this.style.borderColor = '#cbd5e1', 500);
+            setTimeout(() => this.style.borderColor = '#e2e8f0', 500);
         } else {
             this.style.borderColor = '#ef4444';
-            setTimeout(() => this.style.borderColor = '#cbd5e1', 500);
+            setTimeout(() => this.style.borderColor = '#e2e8f0', 500);
             this.value = '';
         }
     }
