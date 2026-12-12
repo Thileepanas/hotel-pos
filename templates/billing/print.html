@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>{{ bill.bill_number }}</title>
+<style>
+  body { font-family: 'Courier New', monospace; font-size: 12px; margin: 0; padding: 8px; }
+  .receipt { width: 260px; margin: auto; }
+  .center { text-align: center; }
+  hr { border: 0; border-top: 1px dashed #000; margin: 6px 0; }
+  .row { display: flex; justify-content: space-between; }
+  .total { font-size: 14px; font-weight: bold; }
+  .btn-print { display: block; margin: 10px auto; padding: 8px 16px; }
+  @media print {
+    @page { size: 58mm auto; margin: 2mm; }
+    body { width: 54mm; font-size: 10px; padding: 0; }
+    .receipt { width: 54mm; }
+    .btn-print { display: none; }
+  }
+</style>
+</head>
+<body onload="window.print()">
+<div class="receipt">
+  <div class="center"><strong>{{ HOTEL_NAME }}</strong></div>
+  <div class="center">{{ HOTEL_ADDRESS }}</div>
+  <div class="center">Ph: {{ HOTEL_PHONE }}</div>
+  <div class="center">GSTIN: {{ HOTEL_GSTIN }}</div>
+  <hr>
+  <div class="row"><span>Bill#</span><span>{{ bill.bill_number }}</span></div>
+  <div class="row"><span>Order</span><span>{{ bill.order.order_number }}</span></div>
+  <div class="row"><span>Table</span><span>{{ bill.order.table_number or '-' }}</span></div>
+  <div class="row"><span>Date</span><span>{{ bill.paid_at.strftime('%d-%m-%Y %H:%M') }}</span></div>
+  <div class="row"><span>Cashier</span><span>{{ bill.cashier.name if bill.cashier else '-' }}</span></div>
+  <hr>
+  {% for i in bill.order.items %}
+    <div>{{ i.menu_item.name }}</div>
+    <div class="row"><span>{{ i.quantity }} × {{ i.unit_price|currency }}</span><span>{{ i.subtotal|currency }}</span></div>
+  {% endfor %}
+  <hr>
+  <div class="row"><span>Subtotal</span><span>{{ bill.subtotal|currency }}</span></div>
+  <div class="row"><span>Tax</span><span>{{ bill.tax|currency }}</span></div>
+  <div class="row total"><span>TOTAL</span><span>{{ bill.total|currency }}</span></div>
+  <div class="row"><span>Mode</span><span>{{ bill.payment_mode|upper }}</span></div>
+  <hr>
+  <div class="center">Thank you! Visit again 🙏</div>
+</div>
+<button class="btn-print" onclick="window.print()">🖨️ Print Again</button>
+</body>
+</html>

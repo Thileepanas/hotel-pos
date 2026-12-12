@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}OTP Verification{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <div style="text-align:center; margin-bottom:20px">
+    <div style="font-size:48px; margin-bottom:8px">🔐</div>
+    <h2 style="margin-bottom:4px">Verify OTP</h2>
+    <p style="color:#94a3b8; font-size:14px">Enter the 6-digit code</p>
+  </div>
+
+  {% if session.get('dev_otp') %}
+    <div class="flash flash-warning" style="text-align:center">
+      <div style="font-size:12px; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px">🛠️ DEV MODE OTP</div>
+      <div style="font-size:32px; letter-spacing:8px; font-weight:800; color:#92400e">{{ session.dev_otp }}</div>
+    </div>
+  {% else %}
+    <p style="color:#64748b; text-align:center; font-size:13px">Check the console window for the OTP.</p>
+  {% endif %}
+
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    <label>OTP Code</label>
+    {{ form.otp(class='input', maxlength=6, placeholder='000000',
+                style='font-size:24px; text-align:center; letter-spacing:8px; font-weight:700') }}
+    <button type="submit" class="btn btn-primary full">Verify →</button>
+  </form>
+  <p style="margin-top:18px; text-align:center; font-size:14px">
+    <a href="{{ url_for('auth.resend_otp') }}">🔄 Resend OTP</a>
+  </p>
+</div>
+{% endblock %}

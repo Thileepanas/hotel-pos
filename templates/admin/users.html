@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-head">
+  <h1>👥 Users</h1>
+  <a class="btn btn-primary" href="{{ url_for('admin.new_user') }}">+ Add User</a>
+</div>
+
+<div class="table-wrapper">
+  <table class="table">
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>Role</th><th>Active</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    {% for u in users %}
+      <tr>
+        <td><strong>{{ u.name }}</strong></td>
+        <td>{{ u.email }}</td>
+        <td><span class="badge badge-preparing">{{ u.role }}</span></td>
+        <td>{{ '✅' if u.is_active else '❌' }}</td>
+        <td>
+          <a href="{{ url_for('admin.edit_user', uid=u.id) }}">Edit</a>
+          <form method="POST" action="{{ url_for('admin.delete_user', uid=u.id) }}" style="display:inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="link-danger" onclick="return confirm('Delete this user?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

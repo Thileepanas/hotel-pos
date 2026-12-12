@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>New Order</h1>
+<div class="pos-layout">
+  <div class="pos-menu">
+    {% for cat, items in categories.items() %}
+      <h3>{{ cat }}</h3>
+      <div class="menu-grid">
+        {% for i in items %}
+          <button type="button" class="menu-btn"
+                  onclick="addToCart({{ i.id }}, '{{ i.name|e }}', {{ i.price }})">
+            <span>{{ i.name }}</span>
+            <strong>{{ i.price|currency }}</strong>
+          </button>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="pos-cart">
+    <h3>Cart</h3>
+    <div id="cart-list"></div>
+    <div class="cart-total">Total: <strong id="cart-total">₹0.00</strong></div>
+    <label>Table No.</label>
+    <input id="table-number" class="input" placeholder="e.g. T1">
+    <label>Notes</label>
+    <input id="notes" class="input" placeholder="Optional">
+    <button class="btn btn-primary full" id="place-order">Place Order</button>
+  </div>
+</div>
+
+<script>
+const cart = {};
+function addToCart(id, name, price) {
+  if (!cart[id]) cart[id] = { id, name, price, qty: 0 };
+  cart[id].qty += 1;
+  renderCart();
+}
+function renderCart() {
+  const list = document.getElementById('cart-list');
+  let total = 0;
+  list.innerHTML = '';
+  Object.values(cart).forEach(it => {
+    if (it.qty <= 0) return;
+    total += it.price * it.qty;
+    const row = document.createElement('div');
+    row.className = 'cart-row';
+    row.innerHTML = `<span>${it.name}</span>
+      <div class="qty-controls">
+        <button data-id="${it.id}" data-op="minus">−</button>
+        <span>${it.qty}</span>
+        <button data-id="${it.id}" data-op="plus">+</button>
+      </div>
+      <span>₹${(it.price*it.qty).toFixed(2)}</span>`;
+    list.appendChild(row);
+  });
+  document.getElementById('cart-total').textContent = '₹' + total.toFixed(2);
+}
+document.getElementById('cart-list').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  const id = btn.dataset.id, op = btn.dataset.op;
+  if (op === 'plus') cart[id].qty += 1;
+  else cart[id].qty -= 1;
+  renderCart();
+});
+document.getElementById('place-order').addEventListener('click', async () => {
+  const items = Object.values(cart).filter(i => i.qty > 0);
+  if (!items.length) return alert('Cart is empty');
+  const payload = {
+    table_number: document.getElementById('table-number').value,
+    notes: document.getElementById('notes').value,
+    items: items.map(i => ({ id: i.id, qty: i.qty })),
+  };
+  const res = await fetch('/orders/new', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRFToken': document.querySelector('meta[name="csrf-token"]').content,
+    },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  if (data.ok) window.location.href = data.redirect;
+  else alert('Error: ' + data.error);
+});
+</script>
+{% endblock %}

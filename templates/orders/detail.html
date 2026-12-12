@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Order {{ order.order_number }}</h1>
+<p>Table: {{ order.table_number or '-' }} · Status: <span class="badge badge-{{ order.status }}">{{ order.status }}</span></p>
+<table class="table">
+  <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Subtotal</th></tr></thead>
+  <tbody>
+  {% for i in order.items %}
+    <tr><td>{{ i.menu_item.name }}</td><td>{{ i.quantity }}</td>
+        <td>{{ i.unit_price|currency }}</td><td>{{ i.subtotal|currency }}</td></tr>
+  {% endfor %}
+  </tbody>
+  <tfoot><tr><td colspan="3"><strong>Total</strong></td><td><strong>{{ order.total|currency }}</strong></td></tr></tfoot>
+</table>
+
+<div class="action-row">
+  {% for st in ['preparing', 'ready', 'served', 'cancelled'] %}
+    {% if order.status != st and order.status != 'completed' %}
+      <form method="POST" action="{{ url_for('orders.update_status', order_id=order.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="status" value="{{ st }}">
+        <button class="btn btn-secondary">Mark {{ st }}</button>
+      </form>
+    {% endif %}
+  {% endfor %}
+  {% if not order.bill and order.status not in ['cancelled','completed'] %}
+    <a class="btn btn-primary" href="{{ url_for('billing.create_bill', order_id=order.id) }}">Generate Bill</a>
+  {% endif %}
+  {% if order.bill %}
+    <a class="btn btn-success" href="{{ url_for('billing.print_bill', bill_id=order.bill.id) }}">Print Bill</a>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Sales Report</h1>
+<form method="GET" class="filter-row">
+  <label>From</label><input type="date" name="start" value="{{ start }}" class="input">
+  <label>To</label><input type="date" name="end" value="{{ end }}" class="input">
+  <button class="btn btn-primary">Apply</button>
+</form>
+
+<div class="stats-grid">
+  <div class="stat"><div class="stat-label">Total Sales</div><div class="stat-value">{{ total_sales|currency }}</div></div>
+  <div class="stat"><div class="stat-label">Total Tax</div><div class="stat-value">{{ total_tax|currency }}</div></div>
+  <div class="stat"><div class="stat-label">Bills</div><div class="stat-value">{{ bills|length }}</div></div>
+</div>
+
+<h2>By Payment Mode</h2>
+<table class="table">
+  <thead><tr><th>Mode</th><th>Amount</th></tr></thead>
+  <tbody>
+  {% for mode, amt in by_mode.items() %}
+    <tr><td>{{ mode|upper }}</td><td>{{ amt|currency }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2>Item-wise Sales</h2>
+<table class="table">
+  <thead><tr><th>Item</th><th>Qty Sold</th><th>Amount</th></tr></thead>
+  <tbody>
+  {% for name, e in item_sales %}
+    <tr><td>{{ name }}</td><td>{{ e.qty }}</td><td>{{ e.amount|currency }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

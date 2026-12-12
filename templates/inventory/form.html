@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ title }}</h1>
+<div class="card">
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    <label>Name</label>{{ form.name(class='input') }}
+    <label>Unit</label>{{ form.unit(class='input') }}
+    <label>Quantity</label>{{ form.quantity(class='input') }}
+    <label>Low Stock Threshold</label>{{ form.low_stock_threshold(class='input') }}
+    <label>Cost / Unit</label>{{ form.cost_per_unit(class='input') }}
+    <button type="submit" class="btn btn-primary">Save</button>
+  </form>
+</div>
+{% endblock %}

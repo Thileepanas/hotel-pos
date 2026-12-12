@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-head">
+  <h1>📋 Orders</h1>
+  {% if current_user.role in ['admin','manager','cashier'] %}
+    <a class="btn btn-primary" href="{{ url_for('orders.new_order') }}">+ New Order</a>
+  {% endif %}
+</div>
+
+<div class="table-wrapper">
+  <table class="table">
+    <thead>
+      <tr><th>Order #</th><th>Table</th><th>Status</th><th>Total</th><th>Created</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for o in orders %}
+      <tr>
+        <td><strong>{{ o.order_number }}</strong></td>
+        <td>{{ o.table_number or '—' }}</td>
+        <td><span class="badge badge-{{ o.status }}">{{ o.status }}</span></td>
+        <td><strong>{{ o.total|currency }}</strong></td>
+        <td>{{ o.created_at.strftime('%d-%m %H:%M') }}</td>
+        <td><a href="{{ url_for('orders.detail', order_id=o.id) }}">View →</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" style="text-align:center; color:#94a3b8; padding:32px">No orders yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

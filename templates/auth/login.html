@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Login — {{ HOTEL_NAME }}{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <div style="text-align:center; margin-bottom:24px">
+    
+    <!-- DM TECH SVG LOGO -->
+    <div style="background-color: #0f172a; padding: 16px 20px; border-radius: 12px; display: inline-flex; align-items: center; gap: 12px; margin-bottom: 20px; box-shadow: 0 10px 25px rgba(15,23,42,0.3);">
+        <svg width="40" height="40" viewBox="0 0 100 100">
+            <polygon points="50 5, 95 25, 95 75, 50 95, 5 75, 5 25" fill="none" stroke="#06b6d4" stroke-width="6"/>
+            <text x="50" y="65" font-size="35" fill="#ffffff" font-weight="bold" text-anchor="middle" font-family="Courier New">&lt;/&gt;</text>
+        </svg>
+        <div style="text-align: left;">
+            <h1 style="color: white; margin: 0; font-size: 24px; letter-spacing: 1px; line-height: 1;">DM <span style="color: #06b6d4;">TECH</span></h1>
+            <p style="color: #94a3b8; margin: 4px 0 0 0; font-size: 9px; letter-spacing: 2px;">SMART SOFTWARE</p>
+        </div>
+    </div>
+
+    <h2 style="margin-bottom:4px">Welcome Back</h2>
+    <p style="color:#94a3b8; font-size:14px">Sign in to {{ HOTEL_NAME }}</p>
+  </div>
+  
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    <label>Email</label>
+    {{ form.email(class='input', placeholder='you@example.com') }}
+    <label>Password</label>
+    {{ form.password(class='input', placeholder='••••••••') }}
+    <button type="submit" class="btn btn-primary full">Sign In →</button>
+  </form>
+</div>
+{% endblock %}

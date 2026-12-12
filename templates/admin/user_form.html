@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ title }}</h1>
+<div class="card">
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    <label>Name</label>{{ form.name(class='input') }}
+    <label>Email</label>{{ form.email(class='input') }}
+    <label>Phone</label>{{ form.phone(class='input') }}
+    <label>Role</label>{{ form.role(class='input') }}
+    <label>Password</label>{{ form.password(class='input') }}
+    <label>{{ form.is_active() }} Active</label>
+    <button class="btn btn-primary" type="submit">Save</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-head">
+  <h1>🧾 Bills</h1>
+</div>
+
+<div class="table-wrapper">
+  <table class="table">
+    <thead>
+      <tr><th>Bill #</th><th>Order</th><th>Total</th><th>Mode</th><th>Paid</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for b in bills %}
+      <tr>
+        <td><strong>{{ b.bill_number }}</strong></td>
+        <td>{{ b.order.order_number }}</td>
+        <td><strong>{{ b.total|currency }}</strong></td>
+        <td><span class="badge badge-served">{{ b.payment_mode|upper }}</span></td>
+        <td>{{ b.paid_at.strftime('%d-%m %H:%M') }}</td>
+        <td><a href="{{ url_for('billing.print_bill', bill_id=b.id) }}">Print →</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" style="text-align:center; color:#94a3b8; padding:32px">No bills yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

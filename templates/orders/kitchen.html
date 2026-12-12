@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>👨‍🍳 Kitchen Display</h1>
+<p>Auto-refresh every 15s</p>
+<div class="kitchen-grid">
+{% for o in orders %}
+  <div class="kitchen-card kitchen-{{ o.status }}">
+    <div class="kitchen-head">
+      <strong>{{ o.order_number }}</strong>
+      <span>Table {{ o.table_number or '-' }}</span>
+    </div>
+    <ul>
+      {% for i in o.items %}<li>{{ i.quantity }} × {{ i.menu_item.name }}</li>{% endfor %}
+    </ul>
+    <div class="kitchen-actions">
+      {% for st in ['preparing','ready','served'] %}
+        {% if o.status != st and loop.index0 >= ['pending','preparing','ready'].index(o.status) %}
+          <form method="POST" action="{{ url_for('orders.update_status', order_id=o.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="status" value="{{ st }}">
+            <button class="btn btn-sm">→ {{ st }}</button>
+          </form>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+{% else %}
+  <p>No active orders 🎉</p>
+{% endfor %}
+</div>
+<script>setTimeout(() => location.reload(), 15000);</script>
+{% endblock %}
