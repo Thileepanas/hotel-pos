@@ -75,8 +75,9 @@ def resend_otp():
     if user:
         otp = user.generate_otp()
         db.session.commit()
-        print(f'\n>>> OTP for {user.email}: {otp}\n')
-        flash('New OTP sent. Check console in dev.', 'info')
+        print(f'\n>>> OTP for {user.email}: {otp}\n', flush=True)
+        session['dev_otp'] = otp 
+        flash('New OTP sent. Check the yellow box.', 'info')
     return redirect(url_for('auth.otp_verify'))
 
 
